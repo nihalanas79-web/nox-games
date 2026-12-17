@@ -216,7 +216,7 @@ footer{border-top:1px solid var(--line);padding:24px max(5vw,16px);color:var(--m
   </div>
 </section>
 
-<footer><span>© 2026 NOX GAMES</span><span>Made with Godot</span></footer>
+<footer><span>© 2026 NOX GAMES</span><span>Made with Godot · <a href="studio.html">Studio upload</a></span></footer>
 
 <script>
 {
@@ -259,11 +259,11 @@ fetch("games.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : []).then(li
   for (const g of list) {
     const el = document.createElement("article");
     el.className = "card";
-    const cover = typeof g.cover === "string" && /^[\w\-./]+$/.test(g.cover) ? `style="background-image:url('${g.cover}')"` : "";
+    const cover = typeof g.cover === "string" && /^[\w\-./]+$/.test(g.cover) && !g.cover.includes("..") ? `style="background-image:url('${g.cover}')"` : "";
     const link = typeof g.link === "string" && g.link.startsWith("https://") ? g.link : "";
     el.innerHTML = `<div class="cov" ${cover}>${cover ? "" : "NOX"}</div><div class="bd"><h3>${esc(g.title)}</h3>
       <div class="meta">${g.genre ? `<span>${esc(g.genre)}</span>` : ""}${g.status ? `<span>${esc(g.status)}</span>` : ""}</div>
-      <p>${esc(g.desc)}</p><div class="row">${link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Play</a>` : ""}</div></div>`;
+      <p>${esc(g.desc)}</p><div class="row">${g.play && g.id ? `<a class="btn" href="play.html?g=${encodeURIComponent(g.id)}">Play in browser</a>` : link ? `<a class="btn" href="${esc(link)}" target="_blank" rel="noopener">Get the game</a>` : `<span class="btn ghost" aria-disabled="true">Coming soon</span>`}</div></div>`;
     grid.insertBefore(el, empty);
   }
 }).catch(() => {});
